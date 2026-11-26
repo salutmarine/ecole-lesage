@@ -6,6 +6,8 @@ import { validateBooking } from '@/lib/booking'
 import { validateSlotTeachers } from '@/lib/slot-teachers'
 import { slotOccurrences } from '@/lib/slot-recurrence'
 const schema = z.object({
+    title: z.string().trim().max(100).nullable().optional(),
+    hiddenFromStudents: z.boolean().optional(),
     courseId: z.string().min(1).nullable().default(null),
     startsAt: z.string().datetime(),
     endsAt: z.string().datetime(),
@@ -25,6 +27,8 @@ export async function POST(req: NextRequest) {
     if (!(await requireRole(['ADMIN']))) return NextResponse.json({ error: 'Non autorisé' }, { status: 401 })
     try {
         const d = schema.parse(await req.json())
+        if (d.hiddenFromStudents && d.entitlementId)
+            throw Error('Ce créneau interne est réservé à l’équipe.')
         const occurrences = slotOccurrences(d.startsAt, d.endsAt, d.recurrence)
         const start = new Date(d.startsAt),
             end = new Date(d.endsAt)
@@ -41,6 +45,8 @@ export async function POST(req: NextRequest) {
                     await validateSlotTeachers(tx, teacherIds, start, end)
                     const created = await tx.slot.create({
                         data: {
+                            title: d.title || null,
+                            hiddenFromStudents: d.hiddenFromStudents,
                             courseId: d.courseId,
                             teacherId: null,
                             teachers: { connect: teacherIds.map((id) => ({ id })) },
@@ -98,6 +104,8 @@ export async function PATCH(req: NextRequest) {
                     current.startsAt.getTime() !== start.getTime() || current.endsAt.getTime() !== end.getTime()
                 if (moved && start < new Date()) throw Error('Choisissez une date future.')
                 const reserved = current.bookings.filter((b) => b.status === 'BOOKED')
+                if (d.hiddenFromStudents && current.bookings.some((b) => b.status !== 'CANCELLED'))
+                    throw Error('Un créneau avec des élèves inscrits ne peut pas être masqué.')
                 if (d.capacity < reserved.length)
                     throw Error('La capacité ne peut pas être inférieure au nombre de réservations.')
                 if (d.courseId && !(await tx.course.findUnique({ where: { id: d.courseId } })))
@@ -107,6 +115,8 @@ export async function PATCH(req: NextRequest) {
                 const updated = await tx.slot.update({
                     where: { id: d.id },
                     data: {
+                        title: d.title === undefined ? undefined : d.title || null,
+                        hiddenFromStudents: d.hiddenFromStudents,
                         courseId: d.courseId,
                         startsAt: start,
                         endsAt: end,

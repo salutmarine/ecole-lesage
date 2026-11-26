@@ -1,5 +1,7 @@
 import catalogue from '../../data/lesage/catalogue.json'
 import localDemo from '../../data/lesage/local-demo.json'
+import type { StudentNote } from '../../lib/student-notes'
+
 export type Person = {
     id: string
     firstName: string
@@ -28,6 +30,8 @@ export type Course = {
 export const sourceCatalogue = catalogue
 export const STORAGE_KEY = `lesage-pages-demo-v6-${localDemo.snapshotId}`
 export type Slot = {
+    title?: string | null
+    hiddenFromStudents?: boolean
     teacherIds?: string[]
     id: string
     courseId: string | null
@@ -77,6 +81,7 @@ export type State = {
     bookings: Booking[]
     courses?: Course[]
     people?: Person[]
+    studentNotes?: (StudentNote & { studentId: string })[]
 }
 export function createState(now = new Date(), withDemoBookings = true): State {
     const courses = [
@@ -316,7 +321,8 @@ export function validateSlot(state: State, entitlementId: string, slotId: string
         )
     )
         throw Error('Une indisponibilité bloque ce créneau.')
-    if (slot.blocked || new Date(slot.startsAt).getTime() <= Date.now()) throw Error('Ce créneau est indisponible.')
+    if (slot.blocked || slot.hiddenFromStudents || new Date(slot.startsAt).getTime() <= Date.now())
+        throw Error('Ce créneau est indisponible.')
     const existing = state.bookings.find((booking) => booking.id === excluding)
     if (slot.reserved - (existing?.slotId === slot.id ? 1 : 0) >= slot.capacity) throw Error('Ce créneau est complet.')
     if (credit.remaining + (existing?.entitlementId === credit.id ? 1 : 0) <= 0)
@@ -437,11 +443,12 @@ export async function demoFetch(input: string, init?: RequestInit): Promise<Resp
         const url = new URL(input, 'https://demo.invalid')
         const state = structuredClone(loadState())
         let result: unknown
-        if (url.pathname === '/api/slots')
+        if (url.pathname === '/api/slots') {
+            const studentView = typeof window !== 'undefined' && window.location.hash.startsWith('#/student')
             result = (await import('./admin-store'))
-                .calendarSlots(state)
+                .calendarSlots(state, studentView)
                 .filter((s) => s.startsAt.slice(0, 7) === url.searchParams.get('month'))
-        else if (url.pathname === '/api/bookings/available-slots') {
+        } else if (url.pathname === '/api/bookings/available-slots') {
             const booking = state.bookings.find((b) => b.id === url.searchParams.get('bookingId'))
             if (!booking) throw Error('Réservation introuvable.')
             result = state.slots.filter((s) => {

@@ -28,6 +28,7 @@ export function reservableSessions(planning, product, now = new Date()) {
     .filter(
       (slot) =>
         !slot.blocked &&
+        !slot.hiddenFromStudents &&
         +new Date(slot.startsAt) >= earliest &&
         new Date(slot.startsAt) < expires &&
         slot.reserved < slot.capacity &&

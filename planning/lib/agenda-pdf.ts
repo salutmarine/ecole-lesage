@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { courseLevels, type CourseLevel } from './course-levels'
 import { parisDate } from './agenda-period'
+import { attendanceDate, attendanceTime } from './student-attendance'
 
 export type AgendaSession = {
     id: string
@@ -46,24 +47,28 @@ function wrap(text: string, font: PDFFont, size: number, width: number) {
     if (current) lines.push(current)
     return lines.length ? lines : ['—']
 }
-export async function createAgendaPdf(
-    sessions: AgendaSession[],
-    period: { firstDay: string; lastDay: string },
-    mode: 'day' | 'week',
-) {
+async function createDocument() {
     const document = await PDFDocument.create()
     document.registerFontkit(fontkit)
     const font = await document.embedFont(await readFile(join(process.cwd(), 'assets/fonts/NotoSansJP-Regular.otf')), {
         // Subsetting this CFF font corrupts glyph mappings in PDF readers.
         subset: false,
     })
+    document.setAuthor('École Lesage')
+    return { document, font }
+}
+export async function createAgendaPdf(
+    sessions: AgendaSession[],
+    period: { firstDay: string; lastDay: string },
+    mode: 'day' | 'week',
+) {
+    const { document, font } = await createDocument()
     const title = mode === 'week' ? 'Agenda de la semaine' : 'Agenda de la journée'
     const periodLabel =
         mode === 'week'
             ? `Du ${labelDate(period.firstDay)} au ${labelDate(period.lastDay)}`
             : labelDate(period.firstDay)
     document.setTitle(`${title} — École Lesage`)
-    document.setAuthor('École Lesage')
     document.setSubject(periodLabel)
     const width = 595.28,
         height = 841.89,
@@ -184,5 +189,77 @@ export async function createAgendaPdf(
             color: muted,
         }),
     )
+    return document.save()
+}
+
+export async function createAttendancePdf(
+    student: { firstName: string; lastName: string },
+    sessions: { course: string; startsAt: Date; endsAt: Date }[],
+) {
+    const { document, font } = await createDocument()
+    const name = `${student.firstName} ${student.lastName}`
+    document.setTitle('Feuille d’émargement — École Lesage')
+    const width = 595.28
+    const height = 841.89
+    const margin = 42
+    const contentWidth = width - 2 * margin
+    let page!: PDFPage
+    let y = 0
+
+    function text(value: string, size: number, color = ink) {
+        for (const row of wrap(value, font, size, contentWidth)) {
+            page.drawText(row, { x: margin, y, size, font, color })
+            y -= size + 5
+        }
+    }
+    function addPage() {
+        page = document.addPage([width, height])
+        y = height - 44
+        text('ÉCOLE LESAGE', 10, muted)
+        y -= 10
+        text('Feuille d’émargement', 22)
+        text(name, 13)
+        text(`${sessions.length} séance${sessions.length === 1 ? '' : 's'} avec présence confirmée · Horaires de Paris`, 10, muted)
+        y -= 22
+    }
+
+    addPage()
+    for (const session of sessions) {
+        const dates = `${attendanceDate.format(session.startsAt)} · ${attendanceTime.format(session.startsAt)} – ${attendanceTime.format(session.endsAt)} · Présent`
+        const lines = wrap(session.course, font, 11, contentWidth)
+        const rowHeight = lines.length * 16 + 36
+        if (y - rowHeight < margin) addPage()
+        text(session.course, 11)
+        text(dates, 10, muted)
+        page.drawLine({
+            start: { x: margin, y: y + 2 },
+            end: { x: width - margin, y: y + 2 },
+            color: line,
+            thickness: 0.5,
+        })
+        y -= 19
+    }
+    if (sessions.length) {
+        if (y - 150 < margin) addPage()
+        text('Attestation de l’étudiant', 13)
+        text('Je soussigné(e) atteste avoir assisté aux séances figurant sur cette feuille d’émargement.', 10)
+        y -= 8
+        text('Date : ____________________', 10)
+        text('Signature de l’étudiant', 10)
+        page.drawRectangle({ x: margin, y: y - 60, width: 250, height: 60, borderColor: line, borderWidth: 1 })
+    } else {
+        text('Aucune séance avec présence confirmée.', 11)
+    }
+    const pages = document.getPages()
+    const generated = attendanceDate.format(new Date())
+    pages.forEach((current, index) => {
+        current.drawText(`Édité le ${generated} · Page ${index + 1} / ${pages.length}`, {
+            x: margin,
+            y: 24,
+            font,
+            size: 8,
+            color: muted,
+        })
+    })
     return document.save()
 }

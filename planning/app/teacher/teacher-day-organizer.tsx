@@ -5,6 +5,7 @@ import { courseLevels, type CourseLevel } from '@/lib/course-levels'
 import { parisDate } from '@/lib/agenda-period'
 import type { TeacherSession } from '@/lib/teacher-sessions'
 import AttendanceControl from './attendance-control'
+import StudentNotes from './student-notes'
 import Toast from '@/components/toast'
 
 export default function TeacherDayOrganizer({
@@ -67,7 +68,8 @@ export default function TeacherDayOrganizer({
                               (session) =>
                                   !session.blocked &&
                                   new Date(session.endsAt) > new Date() &&
-                                  session.students.some((student) => student.status === 'BOOKED'),
+                                  (session.hiddenFromStudents ||
+                                      session.students.some((student) => student.status === 'BOOKED')),
                           )?.id ??
                           data[0]?.id ??
                           ''),
@@ -197,14 +199,19 @@ export default function TeacherDayOrganizer({
                                 <strong>
                                     {time(session.startsAt)} – {time(session.endsAt)}
                                 </strong>
-                                <span>
-                                    {
-                                        session.students.filter(
-                                            (student) => !student.teacherId && student.status === 'BOOKED',
-                                        ).length
-                                    }{' '}
-                                    élève(s) sans professeur
-                                </span>
+                                {session.title && <span>{session.title}</span>}
+                                {session.hiddenFromStudents ? (
+                                    <span>Masqué aux élèves</span>
+                                ) : (
+                                    <span>
+                                        {
+                                            session.students.filter(
+                                                (student) => !student.teacherId && student.status === 'BOOKED',
+                                            ).length
+                                        }{' '}
+                                        élève(s) sans professeur
+                                    </span>
+                                )}
                                 {session.blocked ? (
                                     <span>Bloqué</span>
                                 ) : new Date(session.endsAt) <= new Date() ? (
@@ -223,7 +230,7 @@ export default function TeacherDayOrganizer({
                     {selected && availableSessions.some((session) => session.id === selected.id) && (
                         <section className="teacher_dispatch_roster" aria-labelledby="teacher-session-heading">
                             <h2 id="teacher-session-heading">
-                                Séance de {time(selected.startsAt)} à {time(selected.endsAt)}
+                                {selected.title || 'Séance'} · {time(selected.startsAt)} – {time(selected.endsAt)}
                             </h2>
                             <p className="muted">
                                 {selected.students.length} inscrit(s) ·{' '}
@@ -365,6 +372,7 @@ export default function TeacherDayOrganizer({
                                                     </button>
                                                 )}
                                         </div>
+                                        <StudentNotes bookingId={student.bookingId} studentName={student.name} />
                                     </li>
                                 ))}
                             </ul>

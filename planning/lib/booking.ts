@@ -23,7 +23,7 @@ export async function validateBooking(
     ])
     if (!ent || ent.userId !== userId || ent.status !== 'ACTIVE')
         throw Error('Droit de réservation introuvable ou suspendu.')
-    if (!slot || slot.blocked) throw Error('Créneau indisponible.')
+    if (!slot || slot.blocked || slot.hiddenFromStudents) throw Error('Créneau indisponible.')
     if (slot.startsAt >= slot.endsAt) throw Error('Créneau invalide.')
     if (slot.startsAt < new Date()) throw Error('Le créneau est passé.')
     if (slot.startsAt >= ent.expiresAt) throw Error('Le cours a expiré.')

@@ -16,6 +16,8 @@ export type TeacherStudent = {
 }
 export type TeacherSession = {
     id: string
+    title?: string | null
+    hiddenFromStudents?: boolean
     startsAt: string
     endsAt: string
     capacity: number

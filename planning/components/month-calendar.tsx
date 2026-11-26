@@ -5,6 +5,8 @@ export type CalendarSlot = {
     id: string
     courseId: string | null
     course: string
+    title?: string | null
+    hiddenFromStudents?: boolean
     level?: CourseLevel | null
     teacherId?: string | null
     teachers?: { id: string; name: string }[]
@@ -32,7 +34,7 @@ export type CalendarSlot = {
     reserved: number
     blocked: boolean
 }
-const week = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven']
+const week = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim']
 export const dateLabel = (iso: string) =>
     new Date(iso).toLocaleString('fr-FR', {
         dateStyle: 'full',
@@ -124,17 +126,23 @@ export function MonthCalendar({
         }
     }, [key, refresh])
     const slots = result.key === key ? result.slots : []
+    const showWeekends =
+        mode !== 'student' &&
+        slots.some((slot) => {
+            const day = new Date(slot.startsAt).getDay()
+            return day === 0 || day === 6
+        })
     const cells = useMemo(() => {
         const first = new Date(month.getFullYear(), month.getMonth(), 1)
         const firstWeekday = (first.getDay() + 6) % 7
-        const offset = firstWeekday < 5 ? firstWeekday : 0
+        const offset = showWeekends || firstWeekday < 5 ? firstWeekday : 0
         const days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()
-        const weekdays = Array.from({ length: days }, (_, i) => i + 1).filter((day) => {
+        const monthDays = Array.from({ length: days }, (_, i) => i + 1).filter((day) => {
             const weekday = new Date(month.getFullYear(), month.getMonth(), day).getDay()
-            return weekday !== 0 && weekday !== 6
+            return showWeekends || (weekday !== 0 && weekday !== 6)
         })
-        return [...Array(offset).fill(null), ...weekdays]
-    }, [month])
+        return [...Array(offset).fill(null), ...monthDays]
+    }, [month, showWeekends])
     const byDay = useMemo(() => {
         const map = new Map<number, CalendarSlot[]>()
         for (const s of slots) {
@@ -222,8 +230,12 @@ export function MonthCalendar({
                         Aucune séance ne correspond aux filtres pour ce mois.
                     </p>
                 )}
-            <div className="month_grid" role="grid" aria-label="Calendrier mensuel">
-                {week.map((d) => (
+            <div
+                className={showWeekends ? 'month_grid month_grid_full_week' : 'month_grid'}
+                role="grid"
+                aria-label="Calendrier mensuel"
+            >
+                {week.slice(0, showWeekends ? 7 : 5).map((d) => (
                     <div className="month_weekday" key={d}>
                         {d}
                     </div>
@@ -268,7 +280,7 @@ export function MonthCalendar({
                                 <div className="month_events">
                                     {(byDay.get(day) || []).map((s) => {
                                         const booked = mode === 'student' && bookedSlotIds.includes(s.id)
-                                        const sessionName = booked ? bookedSlotCourses[s.id] || 'Séance' : 'Séance'
+                                        const sessionName = s.title || (booked ? bookedSlotCourses[s.id] : '') || 'Séance'
                                         const available = Math.max(0, s.capacity - s.reserved)
                                         const full = available === 0
                                         const availability =
@@ -338,12 +350,17 @@ export function MonthCalendar({
                                                     })}
                                                 </span>
                                                 <span className="month_event_name">{sessionName}</span>
+                                                {s.hiddenFromStudents && (
+                                                    <span className="month_event_places">Masqué aux élèves</span>
+                                                )}
                                                 {mode !== 'student' && (
                                                     <span className="month_event_places">
                                                         {s.teacher || 'Professeur à définir'}
                                                     </span>
                                                 )}
-                                                {!full && <span className="month_event_places">{availability}</span>}
+                                                {!full && !s.hiddenFromStudents && (
+                                                    <span className="month_event_places">{availability}</span>
+                                                )}
                                             </button>
                                         )
                                     })}

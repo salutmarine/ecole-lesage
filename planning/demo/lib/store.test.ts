@@ -4,6 +4,37 @@ import { createState, mutateBooking, remaining, demoFetch } from './store'
 import { availableEntitlement, reservationUnavailableReason } from '../../lib/student-availability'
 import { slotOccurrences } from '../../lib/slot-recurrence'
 import { importShowcasePurchases } from './showcase-purchases'
+import { adminRequest } from './admin-store'
+
+test('les notes de suivi sont partagées entre professeurs et restent liées au bon élève', async () => {
+    const state = createState()
+    const booking = state.bookings.find((entry) => entry.status === 'BOOKED')!
+    const studentOf = (entitlementId: string) => state.entitlements.find((e) => e.id === entitlementId)?.userId
+    const anotherStudent = state.bookings.find(
+        (entry) => entry.status === 'BOOKED' && studentOf(entry.entitlementId) !== studentOf(booking.entitlementId),
+    )!
+    const nextBooking = { ...booking, id: 'next-lesson', status: 'COMPLETED' }
+    state.bookings.push(nextBooking)
+    const [author, reader] = state.people!.filter((person) => person.role === 'TEACHER')
+    state.demoTeacherId = author.id
+    const endpoint = 'https://demo.invalid/api/teacher/student-notes'
+    const addNote = (text: string) =>
+        adminRequest(state, new URL(endpoint), {
+            method: 'POST',
+            body: JSON.stringify({ bookingId: booking.id, text, authorName: 'Nom fourni par le client' }),
+        })
+    const readNotes = (bookingId: string) => adminRequest(state, new URL(`?${new URLSearchParams({ bookingId })}`, endpoint))
+    const invalid = await addNote('   ')
+    assert.ok(invalid instanceof Response)
+    assert.equal(invalid.status, 400)
+    const note = await addNote('  Reprendre le point de tige.  ')
+    assert.ok(note && typeof note === 'object' && 'text' in note && 'authorName' in note)
+    assert.equal(note.text, 'Reprendre le point de tige.')
+    assert.equal(note.authorName, `${author.firstName} ${author.lastName}`)
+    state.demoTeacherId = reader.id
+    assert.deepEqual(await readNotes(nextBooking.id), [note])
+    assert.deepEqual(await readNotes(anotherStudent.id), [])
+})
 
 test('un achat showcase ajoute les crédits au bon étudiant une seule fois sans réserver automatiquement', async () => {
     const { initialState } = await import('./store')
@@ -208,6 +239,33 @@ function scenario() {
     const credit = state.entitlements.find((e) => e.courseId === slot.courseId)!
     return { state, slot, credit }
 }
+test('un créneau interne conserve son nom et reste visible dans les vues de l’équipe', async () => {
+    const { calendarSlots, teacherSessions } = await import('./admin-store')
+    const { state, slot, credit } = scenario()
+    const url = new URL('https://demo.invalid/api/admin/slots')
+    const payload = {
+        startsAt: slot.startsAt,
+        endsAt: slot.endsAt,
+        capacity: 12,
+        title: '  Réunion pédagogique  ',
+        hiddenFromStudents: true,
+    }
+    const request = (method: string, body: object) => adminRequest(state, url, { method, body: JSON.stringify(body) })
+    await request('POST', payload)
+    const internal = calendarSlots(state).find((entry) => entry.title === 'Réunion pédagogique')!
+    assert.ok(internal?.hiddenFromStudents)
+    assert.ok(!calendarSlots(state, true).some((entry) => entry.id === internal.id))
+    const date = new Date(internal.startsAt).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' })
+    assert.ok(teacherSessions(state, date, true).some((entry) => entry.id === internal.id && entry.title === internal.title))
+    assert.throws(
+        () => mutateBooking(state, 'POST', { slotId: internal.id, entitlementId: credit.id }),
+        /indisponible/,
+    )
+    await request('PATCH', { ...payload, id: internal.id, hiddenFromStudents: false, title: 'Atelier' })
+    assert.ok(calendarSlots(state, true).some((entry) => entry.id === internal.id && entry.title === 'Atelier'))
+    mutateBooking(state, 'POST', { slotId: internal.id, entitlementId: credit.id })
+    await assert.rejects(request('PATCH', { ...payload, id: internal.id }), /élèves inscrits/)
+})
 test('la démo étudiante démarre avec les cours et réservations attendus', () => {
     const state = createState(new Date(2026, 10, 5, 12))
     const studentEntitlementIds = state.entitlements

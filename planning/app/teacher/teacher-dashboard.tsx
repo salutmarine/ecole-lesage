@@ -7,6 +7,7 @@ import { MonthCalendar, type CalendarSlot } from '@/components/month-calendar'
 import SidePanel from '@/components/side-panel'
 import DatePicker from '@/components/date-picker'
 import AttendanceControl from './attendance-control'
+import StudentNotes from './student-notes'
 import TeacherDayOrganizer from './teacher-day-organizer'
 
 export default function TeacherDashboard({ user }: { user: { id: string; firstName: string; lastName: string } }) {
@@ -145,7 +146,8 @@ export default function TeacherDashboard({ user }: { user: { id: string; firstNa
             {selected && (
                 <SidePanel titleId="teacher-session-title" busy={!!claiming || attendanceBusy} onClose={close}>
                     <span className="section_kicker">Détail du créneau</span>
-                    <h2 id="teacher-session-title">{callingRoll ? 'Faire l’appel' : 'Séance'}</h2>
+                    <h2 id="teacher-session-title">{callingRoll ? 'Faire l’appel' : selected.title || 'Séance'}</h2>
+                    {selected.hiddenFromStudents && <p className="muted">Créneau masqué aux élèves</p>}
                     <p>
                         {new Date(selected.startsAt).toLocaleDateString('fr-FR', {
                             dateStyle: 'full',
@@ -202,94 +204,99 @@ export default function TeacherDashboard({ user }: { user: { id: string; firstNa
                                 key={student.bookingId}
                                 className={`teacher_session_student${student.teacherId && student.teacherId !== user.id ? ' teacher_session_student_other' : ''}`}
                             >
-                                {organizingSession ? (
-                                    <label className="attendance_checkbox">
-                                        <input
-                                            type="checkbox"
-                                            checked={student.teacherId === user.id}
-                                            disabled={
-                                                !!claiming ||
-                                                !!(student.teacherId && student.teacherId !== user.id) ||
-                                                student.status !== 'BOOKED' ||
-                                                selected.blocked ||
-                                                new Date(selected.endsAt) <= new Date() ||
-                                                (student.teacherId === user.id &&
-                                                    !!student.attendance &&
-                                                    student.attendance !== 'UNMARKED')
-                                            }
-                                            onChange={() =>
-                                                void claimStudent(student.bookingId, student.teacherId === user.id)
-                                            }
+                                <div className="teacher_session_student_details">
+                                    {organizingSession ? (
+                                        <label className="attendance_checkbox">
+                                            <input
+                                                type="checkbox"
+                                                checked={student.teacherId === user.id}
+                                                disabled={
+                                                    !!claiming ||
+                                                    !!(student.teacherId && student.teacherId !== user.id) ||
+                                                    student.status !== 'BOOKED' ||
+                                                    selected.blocked ||
+                                                    new Date(selected.endsAt) <= new Date() ||
+                                                    (student.teacherId === user.id &&
+                                                        !!student.attendance &&
+                                                        student.attendance !== 'UNMARKED')
+                                                }
+                                                onChange={() =>
+                                                    void claimStudent(student.bookingId, student.teacherId === user.id)
+                                                }
+                                            />
+                                            <strong>{student.name} <StudentLanguage language={student.language} /></strong>
+                                        </label>
+                                    ) : callingRoll ? (
+                                        <AttendanceControl
+                                            bookingId={student.bookingId}
+                                            initialAttendance={student.attendance ?? 'UNMARKED'}
+                                            studentName={student.name}
+                                            studentLanguage={student.language}
+                                            canEdit={!attendanceBusy}
+                                            variant="rollcall"
+                                            onBusyChange={setAttendanceBusy}
+                                            onUpdated={(attendance) => {
+                                                setSelected((current) =>
+                                                    current
+                                                        ? {
+                                                              ...current,
+                                                              students: current.students?.map((item) =>
+                                                                  item.bookingId === student.bookingId
+                                                                      ? { ...item, attendance }
+                                                                      : item,
+                                                              ),
+                                                          }
+                                                        : current,
+                                                )
+                                                setRefresh((value) => value + 1)
+                                            }}
                                         />
+                                    ) : (
                                         <strong>{student.name} <StudentLanguage language={student.language} /></strong>
-                                    </label>
-                                ) : callingRoll ? (
-                                    <AttendanceControl
-                                        bookingId={student.bookingId}
-                                        initialAttendance={student.attendance ?? 'UNMARKED'}
-                                        studentName={student.name}
-                                        studentLanguage={student.language}
-                                        canEdit={!attendanceBusy}
-                                        variant="rollcall"
-                                        onBusyChange={setAttendanceBusy}
-                                        onUpdated={(attendance) => {
-                                            setSelected((current) =>
-                                                current
-                                                    ? {
-                                                          ...current,
-                                                          students: current.students?.map((item) =>
-                                                              item.bookingId === student.bookingId
-                                                                  ? { ...item, attendance }
-                                                                  : item,
-                                                          ),
-                                                      }
-                                                    : current,
-                                            )
-                                            setRefresh((value) => value + 1)
-                                        }}
-                                    />
-                                ) : (
-                                    <strong>{student.name} <StudentLanguage language={student.language} /></strong>
-                                )}
-                                <div className="slot_student_course_heading">
-                                    <span className="slot_student_course_name">{student.course}</span>
-                                    {student.level && (
-                                        <span
-                                            className={`month_event_level month_event_level_${student.level.toLowerCase()}`}
-                                        >
-                                            {courseLevels[student.level]}
-                                        </span>
                                     )}
-                                </div>
-                                {!callingRoll && <span className="muted">
-                                    {student.teacherId === user.id && !organizingSession
-                                        ? `Pris en charge par vous · ${student.attendance === 'PRESENT' ? 'Présent' : student.attendance === 'ABSENT' ? 'Absent' : 'Non pointé'}`
-                                        : student.teacherId === user.id
-                                          ? 'Pris en charge par vous'
-                                          : student.teacher
-                                            ? `Avec ${student.teacher}`
-                                            : 'Professeur à définir'}
-                                </span>}
-                                {!organizingSession &&
-                                    !callingRoll &&
-                                    !student.teacherId &&
-                                    student.status === 'BOOKED' &&
-                                    !selected.blocked &&
-                                    new Date(selected.endsAt) > new Date() && (
-                                        <button
-                                            type="button"
-                                            className="teacher_session_claim"
-                                            disabled={!!claiming}
-                                            aria-label={`Prendre en charge cet élève : ${student.name}`}
-                                            onClick={() => void claimStudent(student.bookingId)}
-                                        >
-                                            <span className="btn">
-                                                {claiming === student.bookingId
-                                                    ? 'Enregistrement…'
-                                                    : 'Prendre en charge cet élève'}
+                                    <div className="slot_student_course_heading">
+                                        <span className="slot_student_course_name">{student.course}</span>
+                                        {student.level && (
+                                            <span
+                                                className={`month_event_level month_event_level_${student.level.toLowerCase()}`}
+                                            >
+                                                {courseLevels[student.level]}
                                             </span>
-                                        </button>
-                                    )}
+                                        )}
+                                    </div>
+                                    {!callingRoll && <span className="muted">
+                                        {student.teacherId === user.id && !organizingSession
+                                            ? `Pris en charge par vous · ${student.attendance === 'PRESENT' ? 'Présent' : student.attendance === 'ABSENT' ? 'Absent' : 'Non pointé'}`
+                                            : student.teacherId === user.id
+                                              ? 'Pris en charge par vous'
+                                              : student.teacher
+                                                ? `Avec ${student.teacher}`
+                                                : 'Professeur à définir'}
+                                    </span>}
+                                    {!organizingSession &&
+                                        !callingRoll &&
+                                        !student.teacherId &&
+                                        student.status === 'BOOKED' &&
+                                        !selected.blocked &&
+                                        new Date(selected.endsAt) > new Date() && (
+                                            <button
+                                                type="button"
+                                                className="teacher_session_claim"
+                                                disabled={!!claiming}
+                                                aria-label={`Prendre en charge cet élève : ${student.name}`}
+                                                onClick={() => void claimStudent(student.bookingId)}
+                                            >
+                                                <span className="btn">
+                                                    {claiming === student.bookingId
+                                                        ? 'Enregistrement…'
+                                                        : 'Prendre en charge cet élève'}
+                                                </span>
+                                            </button>
+                                        )}
+                                </div>
+                                {!organizingSession && !callingRoll && (
+                                    <StudentNotes bookingId={student.bookingId} studentName={student.name} />
+                                )}
                             </li>
                         ))}
                     </ul>

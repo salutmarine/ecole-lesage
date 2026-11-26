@@ -5,36 +5,30 @@
   "people": [
     {
       "id": "cmvz1iftv0000jv6dxcr8vxs7",
-      "email": "admin@ecole.test",
-      "firstName": "Alice",
-      "lastName": "Admin",
+      "email": "profil-1@example.test",
+      "firstName": "Profil",
+      "lastName": "Démo 1",
       "phone": null,
       "language": "fr",
-      "role": "ADMIN",
-      "wordpressId": null,
-      "createdAt": "2026-11-02T09:11:58.627Z"
+      "role": "ADMIN"
     },
     {
       "id": "cmvz1ifua0001jv6d3cj4jmfh",
-      "email": "prof@ecole.test",
-      "firstName": "Camille",
-      "lastName": "Loremip",
+      "email": "profil-2@example.test",
+      "firstName": "Profil",
+      "lastName": "Démo 2",
       "phone": null,
       "language": "fr",
-      "role": "TEACHER",
-      "wordpressId": null,
-      "createdAt": "2026-11-02T09:11:58.642Z"
+      "role": "TEACHER"
     },
     {
       "id": "cmvz1ifuf0002jv6dyfnlttd5",
-      "email": "etudiant@ecole.test",
-      "firstName": "Marie",
-      "lastName": "Dupont",
-      "phone": "06 12 34 56 56",
+      "email": "profil-3@example.test",
+      "firstName": "Profil",
+      "lastName": "Démo 3",
+      "phone": null,
       "language": "fr",
-      "role": "STUDENT",
-      "wordpressId": null,
-      "createdAt": "2026-11-02T09:11:58.647Z"
+      "role": "STUDENT"
     },
     {
       "id": "cmw219lvz0000jvfxew7kossb",
@@ -43,9 +37,7 @@
       "lastName": "Martin",
       "phone": null,
       "language": "fr",
-      "role": "TEACHER",
-      "wordpressId": null,
-      "createdAt": "2026-11-04T11:28:25.103Z"
+      "role": "TEACHER"
     },
     {
       "id": "cmw219lw80001jvfxehcdt2w0",
@@ -54,9 +46,7 @@
       "lastName": "Bernard",
       "phone": null,
       "language": "fr",
-      "role": "TEACHER",
-      "wordpressId": null,
-      "createdAt": "2026-11-04T11:28:25.113Z"
+      "role": "TEACHER"
     },
     {
       "id": "cmw219lwb0002jvfxfwnokz8x",
@@ -65,9 +55,7 @@
       "lastName": "Moreau",
       "phone": null,
       "language": "fr",
-      "role": "TEACHER",
-      "wordpressId": null,
-      "createdAt": "2026-11-04T11:28:25.115Z"
+      "role": "TEACHER"
     },
     {
       "id": "cmw219lwd0003jvfx0uhd31nz",
@@ -76,9 +64,7 @@
       "lastName": "Laurent",
       "phone": null,
       "language": "fr",
-      "role": "TEACHER",
-      "wordpressId": null,
-      "createdAt": "2026-11-04T11:28:25.118Z"
+      "role": "TEACHER"
     },
     {
       "id": "cmw219lwg0004jvfx0n4gf00n",
@@ -87,185 +73,151 @@
       "lastName": "Petit",
       "phone": null,
       "language": "fr",
-      "role": "TEACHER",
-      "wordpressId": null,
-      "createdAt": "2026-11-04T11:28:25.120Z"
+      "role": "TEACHER"
     },
     {
       "id": "cmw22c54w0000jvy1oi93ldyg",
       "email": "etudiant.demo.01@example.test",
       "firstName": "Emma",
       "lastName": "Lefebvre",
-      "phone": "06 00 00 00 01",
+      "phone": null,
       "language": "fr",
-      "role": "STUDENT",
-      "wordpressId": null,
-      "createdAt": "2026-11-04T11:58:22.976Z"
+      "role": "STUDENT"
     },
     {
       "id": "cmw22c5530001jvy1h8le38h8",
       "email": "etudiant.demo.02@example.test",
       "firstName": "Louis",
       "lastName": "Dubois",
-      "phone": "06 00 00 00 02",
+      "phone": null,
       "language": "fr",
-      "role": "STUDENT",
-      "wordpressId": null,
-      "createdAt": "2026-11-04T11:58:22.984Z"
+      "role": "STUDENT"
     },
     {
       "id": "cmw22c55a0003jvy1ibg6jrbm",
       "email": "etudiant.demo.04@example.test",
       "firstName": "Gabriel",
       "lastName": "Fontaine",
-      "phone": "06 00 00 00 04",
+      "phone": null,
       "language": "fr",
-      "role": "STUDENT",
-      "wordpressId": null,
-      "createdAt": "2026-11-04T11:58:22.990Z"
+      "role": "STUDENT"
     },
     {
       "id": "cmw22c55e0004jvy13bqq61yj",
       "email": "etudiant.demo.05@example.test",
       "firstName": "Léa",
       "lastName": "Chevalier",
-      "phone": "06 00 00 00 05",
+      "phone": null,
       "language": "fr",
-      "role": "STUDENT",
-      "wordpressId": null,
-      "createdAt": "2026-11-04T11:58:22.994Z"
+      "role": "STUDENT"
     },
     {
       "id": "cmw22c55h0005jvy124qpv9g3",
       "email": "etudiant.demo.06@example.test",
       "firstName": "Hugo",
       "lastName": "François",
-      "phone": "06 00 00 00 06",
+      "phone": null,
       "language": "fr",
-      "role": "STUDENT",
-      "wordpressId": null,
-      "createdAt": "2026-11-04T11:58:22.998Z"
+      "role": "STUDENT"
     },
     {
       "id": "cmw22c55k0006jvy1to04rtoh",
       "email": "etudiant.demo.07@example.test",
       "firstName": "Manon",
       "lastName": "Legrand",
-      "phone": "06 00 00 00 07",
+      "phone": null,
       "language": "fr",
-      "role": "STUDENT",
-      "wordpressId": null,
-      "createdAt": "2026-11-04T11:58:23.001Z"
+      "role": "STUDENT"
     },
     {
       "id": "cmw22c55o0007jvy1e934xrgd",
       "email": "etudiant.demo.08@example.test",
       "firstName": "Arthur",
       "lastName": "Garnier",
-      "phone": "06 00 00 00 08",
+      "phone": null,
       "language": "fr",
-      "role": "STUDENT",
-      "wordpressId": null,
-      "createdAt": "2026-11-04T11:58:23.004Z"
+      "role": "STUDENT"
     },
     {
       "id": "cmw22c55r0008jvy1tb2m8hhp",
       "email": "etudiant.demo.09@example.test",
       "firstName": "Inès",
       "lastName": "Faure",
-      "phone": "06 00 00 00 09",
+      "phone": null,
       "language": "fr",
-      "role": "STUDENT",
-      "wordpressId": null,
-      "createdAt": "2026-11-04T11:58:23.007Z"
+      "role": "STUDENT"
     },
     {
       "id": "cmw22c55t0009jvy197cue50u",
       "email": "etudiant.demo.10@example.test",
       "firstName": "Raphaël",
       "lastName": "Rousseau",
-      "phone": "06 00 00 00 10",
+      "phone": null,
       "language": "fr",
-      "role": "STUDENT",
-      "wordpressId": null,
-      "createdAt": "2026-11-04T11:58:23.009Z"
+      "role": "STUDENT"
     },
     {
       "id": "cmw22c55v000ajvy1gz13o8gc",
       "email": "etudiant.demo.11@example.test",
       "firstName": "Alice",
       "lastName": "Vincent",
-      "phone": "06 00 00 00 11",
+      "phone": null,
       "language": "fr",
-      "role": "STUDENT",
-      "wordpressId": null,
-      "createdAt": "2026-11-04T11:58:23.011Z"
+      "role": "STUDENT"
     },
     {
       "id": "cmw22c55x000bjvy1lrfjh6wq",
       "email": "etudiant.demo.12@example.test",
       "firstName": "Jules",
       "lastName": "Muller",
-      "phone": "06 00 00 00 12",
+      "phone": null,
       "language": "fr",
-      "role": "STUDENT",
-      "wordpressId": null,
-      "createdAt": "2026-11-04T11:58:23.013Z"
+      "role": "STUDENT"
     },
     {
       "id": "cmw22c55y000cjvy1g1v9n0e0",
       "email": "etudiant.demo.13@example.test",
       "firstName": "Sarah",
       "lastName": "Lambert",
-      "phone": "06 00 00 00 13",
+      "phone": null,
       "language": "fr",
-      "role": "STUDENT",
-      "wordpressId": null,
-      "createdAt": "2026-11-04T11:58:23.015Z"
+      "role": "STUDENT"
     },
     {
       "id": "cmw22c560000djvy1vpyux8ml",
       "email": "etudiant.demo.14@example.test",
       "firstName": "Nathan",
       "lastName": "Bonnet",
-      "phone": "06 00 00 00 14",
+      "phone": null,
       "language": "fr",
-      "role": "STUDENT",
-      "wordpressId": null,
-      "createdAt": "2026-11-04T11:58:23.016Z"
+      "role": "STUDENT"
     },
     {
       "id": "cmw22c561000ejvy1y02ofpof",
       "email": "etudiant.demo.15@example.test",
       "firstName": "Louise",
       "lastName": "Girard",
-      "phone": "06 00 00 00 15",
+      "phone": null,
       "language": "fr",
-      "role": "STUDENT",
-      "wordpressId": null,
-      "createdAt": "2026-11-04T11:58:23.018Z"
+      "role": "STUDENT"
     },
     {
       "id": "cmw29psj70000jvkprdfqo2dk",
-      "email": "chloe@gmail.com",
-      "firstName": "Chloé",
-      "lastName": "Roux",
-      "phone": "0678787876",
+      "email": "profil-23@example.test",
+      "firstName": "Profil",
+      "lastName": "Démo 23",
+      "phone": null,
       "language": "fr",
-      "role": "STUDENT",
-      "wordpressId": null,
-      "createdAt": "2026-11-04T15:24:57.140Z"
+      "role": "STUDENT"
     },
     {
       "id": "cmw3ff6ja0004jvujaxol7j7y",
-      "email": "arnaud@gmail.com",
-      "firstName": "Arnaud",
-      "lastName": "Loremip",
+      "email": "profil-24@example.test",
+      "firstName": "Profil",
+      "lastName": "Démo 24",
       "phone": null,
       "language": "fr",
-      "role": "STUDENT",
-      "wordpressId": null,
-      "createdAt": "2026-11-05T10:52:25.943Z"
+      "role": "STUDENT"
     },
     {
       "id": "cmwhzaqya0002jv67vqij8a9r",
@@ -274,9 +226,7 @@
       "lastName": "Roux",
       "phone": null,
       "language": "fr",
-      "role": "STUDENT",
-      "wordpressId": null,
-      "createdAt": "2026-11-15T15:17:37.906Z"
+      "role": "STUDENT"
     }
   ],
   "courses": [
@@ -6423,7 +6373,7 @@
       "course": "BRODERIE AU RUBAN : NIVEAU 1",
       "date": "2026-11-02T08:00:00.000Z",
       "endsAt": "2026-11-02T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -6441,7 +6391,7 @@
       "course": "BRODERIE AU RUBAN : NIVEAU 2",
       "date": "2026-11-02T08:00:00.000Z",
       "endsAt": "2026-11-02T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -6459,7 +6409,7 @@
       "course": "Canetille : Broderie d'or",
       "date": "2026-11-02T08:00:00.000Z",
       "endsAt": "2026-11-02T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -6477,7 +6427,7 @@
       "course": "BRODERIE AU RUBAN : NIVEAU 1",
       "date": "2026-12-02T08:00:00.000Z",
       "endsAt": "2026-12-02T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -6495,7 +6445,7 @@
       "course": "BRODERIE AU RUBAN : NIVEAU 2",
       "date": "2026-12-02T08:00:00.000Z",
       "endsAt": "2026-12-02T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -6513,7 +6463,7 @@
       "course": "Canetille : Broderie d'or",
       "date": "2026-12-02T08:00:00.000Z",
       "endsAt": "2026-12-02T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7179,7 +7129,7 @@
       "course": "NIVEAU 3 : ANNEES 30",
       "date": "2026-11-03T08:00:00.000Z",
       "endsAt": "2026-11-03T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7197,7 +7147,7 @@
       "course": "NIVEAU 4 : ANNEES 40",
       "date": "2026-11-03T08:00:00.000Z",
       "endsAt": "2026-11-03T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7269,7 +7219,7 @@
       "course": "DECOUVERTE CANETILLE : BRODERIE D’OR",
       "date": "2026-11-04T13:00:00.000Z",
       "endsAt": "2026-11-04T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7287,7 +7237,7 @@
       "course": "DECOUVERTE CROCHET NIVEAU 1 : NŒUD BLANC",
       "date": "2026-11-04T13:00:00.000Z",
       "endsAt": "2026-11-04T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7305,7 +7255,7 @@
       "course": "DECOUVERTE CROCHET NIVEAU 1 : NŒUD FUCHSIA",
       "date": "2026-11-04T13:00:00.000Z",
       "endsAt": "2026-11-04T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7323,7 +7273,7 @@
       "course": "DECOUVERTE CROCHET NIVEAU 1 : NŒUD NOIR",
       "date": "2026-11-04T13:00:00.000Z",
       "endsAt": "2026-11-04T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7377,7 +7327,7 @@
       "course": "Découverte Aiguille - Coeur baroque",
       "date": "2026-11-06T08:00:00.000Z",
       "endsAt": "2026-11-06T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7449,7 +7399,7 @@
       "course": "DECOUVERTE CROCHET NIVEAU 1 : NŒUD FUCHSIA",
       "date": "2026-11-09T08:00:00.000Z",
       "endsAt": "2026-11-09T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7467,7 +7417,7 @@
       "course": "DECOUVERTE CROCHET NIVEAU 1 : NŒUD NOIR",
       "date": "2026-11-09T08:00:00.000Z",
       "endsAt": "2026-11-09T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7485,7 +7435,7 @@
       "course": "DECOUVERTE CROCHET NIVEAU 2 – COQUELICOT",
       "date": "2026-11-09T13:00:00.000Z",
       "endsAt": "2026-11-09T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7503,7 +7453,7 @@
       "course": "DÉCOUVERTE PASSEMENTERIE : PORTE CARTE",
       "date": "2026-11-09T13:00:00.000Z",
       "endsAt": "2026-11-09T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7521,7 +7471,7 @@
       "course": "Découverte Aiguille - Coeur baroque",
       "date": "2026-11-09T13:00:00.000Z",
       "endsAt": "2026-11-09T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7539,7 +7489,7 @@
       "course": "POINTS TRADITIONNELS",
       "date": "2026-11-10T13:00:00.000Z",
       "endsAt": "2026-11-10T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7557,7 +7507,7 @@
       "course": "NIVEAU 1 : MICHONET",
       "date": "2026-11-10T13:00:00.000Z",
       "endsAt": "2026-11-10T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7575,7 +7525,7 @@
       "course": "NIVEAU 1 : VASQUE FLEURIE, PANIER DE FRUITS",
       "date": "2026-11-10T13:00:00.000Z",
       "endsAt": "2026-11-10T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7593,7 +7543,7 @@
       "course": "NIVEAU 2 : ANNEES 20",
       "date": "2026-11-10T13:00:00.000Z",
       "endsAt": "2026-11-10T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7665,7 +7615,7 @@
       "course": "NIVEAU 7 : ANNEES 80",
       "date": "2026-11-12T08:00:00.000Z",
       "endsAt": "2026-11-12T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7683,7 +7633,7 @@
       "course": "NIVEAU 8 : ANNEES 2000",
       "date": "2026-11-12T08:00:00.000Z",
       "endsAt": "2026-11-12T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7701,7 +7651,7 @@
       "course": "Vasque fleurie",
       "date": "2026-11-12T08:00:00.000Z",
       "endsAt": "2026-11-12T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7719,7 +7669,7 @@
       "course": "Broderie de perles",
       "date": "2026-11-12T08:00:00.000Z",
       "endsAt": "2026-11-12T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7737,7 +7687,7 @@
       "course": "NIVEAU 1 : MICHONET",
       "date": "2026-11-12T13:00:00.000Z",
       "endsAt": "2026-11-12T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7755,7 +7705,7 @@
       "course": "NIVEAU 1 : VASQUE FLEURIE, PANIER DE FRUITS",
       "date": "2026-11-12T13:00:00.000Z",
       "endsAt": "2026-11-12T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7827,7 +7777,7 @@
       "course": "NIVEAU 4 : ANNEES 40",
       "date": "2026-11-17T08:00:00.000Z",
       "endsAt": "2026-11-17T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7845,7 +7795,7 @@
       "course": "NIVEAU 5 : ANNEES 50",
       "date": "2026-11-17T08:00:00.000Z",
       "endsAt": "2026-11-17T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7863,7 +7813,7 @@
       "course": "NIVEAU 6 : ANNEES 60",
       "date": "2026-11-17T08:00:00.000Z",
       "endsAt": "2026-11-17T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7881,7 +7831,7 @@
       "course": "Vasque fleurie",
       "date": "2026-11-17T13:00:00.000Z",
       "endsAt": "2026-11-17T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7899,7 +7849,7 @@
       "course": "FORFAIT DE 2 SPECIALISATIONS",
       "date": "2026-11-17T13:00:00.000Z",
       "endsAt": "2026-11-17T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -7917,7 +7867,7 @@
       "course": "BRODERIE AU RUBAN : NIVEAU 1",
       "date": "2026-11-17T13:00:00.000Z",
       "endsAt": "2026-11-17T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8007,7 +7957,7 @@
       "course": "NIVEAU 7 : ANNEES 80",
       "date": "2026-11-20T13:00:00.000Z",
       "endsAt": "2026-11-20T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8025,7 +7975,7 @@
       "course": "NIVEAU 8 : ANNEES 2000",
       "date": "2026-11-20T13:00:00.000Z",
       "endsAt": "2026-11-20T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8043,7 +7993,7 @@
       "course": "Vasque fleurie",
       "date": "2026-11-20T13:00:00.000Z",
       "endsAt": "2026-11-20T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8061,7 +8011,7 @@
       "course": "NIVEAU 8 : ANNEES 2000",
       "date": "2026-11-23T08:00:00.000Z",
       "endsAt": "2026-11-23T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8079,7 +8029,7 @@
       "course": "Vasque fleurie",
       "date": "2026-11-23T08:00:00.000Z",
       "endsAt": "2026-11-23T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8097,7 +8047,7 @@
       "course": "Broderie de perles",
       "date": "2026-11-23T08:00:00.000Z",
       "endsAt": "2026-11-23T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8115,7 +8065,7 @@
       "course": "FORFAIT DE 2 SPECIALISATIONS",
       "date": "2026-11-23T08:00:00.000Z",
       "endsAt": "2026-11-23T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8169,7 +8119,7 @@
       "course": "HAUTE COUTURE",
       "date": "2026-11-25T08:00:00.000Z",
       "endsAt": "2026-11-25T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8187,7 +8137,7 @@
       "course": "BRODERIE AU RUBAN : NIVEAU 1",
       "date": "2026-11-25T08:00:00.000Z",
       "endsAt": "2026-11-25T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8205,7 +8155,7 @@
       "course": "BRODERIE AU RUBAN : NIVEAU 2",
       "date": "2026-11-25T08:00:00.000Z",
       "endsAt": "2026-11-25T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8223,7 +8173,7 @@
       "course": "DECOUVERTE AIGUILLE : BRIN DE MUGUET",
       "date": "2026-11-26T13:00:00.000Z",
       "endsAt": "2026-11-26T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8241,7 +8191,7 @@
       "course": "DECOUVERTE AIGUILLE : CŒUR BAROQUE",
       "date": "2026-11-26T13:00:00.000Z",
       "endsAt": "2026-11-26T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8259,7 +8209,7 @@
       "course": "DECOUVERTE AIGUILLE : FLEUR NOIRE",
       "date": "2026-11-26T13:00:00.000Z",
       "endsAt": "2026-11-26T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8277,7 +8227,7 @@
       "course": "DECOUVERTE AIGUILLE : IRIS",
       "date": "2026-11-27T13:00:00.000Z",
       "endsAt": "2026-11-27T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8295,7 +8245,7 @@
       "course": "DECOUVERTE CANETILLE : BRODERIE D’OR",
       "date": "2026-11-27T13:00:00.000Z",
       "endsAt": "2026-11-27T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8385,7 +8335,7 @@
       "course": "DECOUVERTE CROCHET NIVEAU 1 : NŒUD BLANC",
       "date": "2026-11-30T13:00:00.000Z",
       "endsAt": "2026-11-30T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8403,7 +8353,7 @@
       "course": "DECOUVERTE CROCHET NIVEAU 1 : NŒUD FUCHSIA",
       "date": "2026-11-30T13:00:00.000Z",
       "endsAt": "2026-11-30T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8421,7 +8371,7 @@
       "course": "DECOUVERTE CROCHET NIVEAU 2 – COQUELICOT",
       "date": "2026-12-01T08:00:00.000Z",
       "endsAt": "2026-12-01T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8439,7 +8389,7 @@
       "course": "DÉCOUVERTE PASSEMENTERIE : PORTE CARTE",
       "date": "2026-12-01T08:00:00.000Z",
       "endsAt": "2026-12-01T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8457,7 +8407,7 @@
       "course": "Découverte Aiguille - Coeur baroque",
       "date": "2026-12-01T08:00:00.000Z",
       "endsAt": "2026-12-01T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8529,7 +8479,7 @@
       "course": "DECOUVERTE CROCHET NIVEAU 1 : NŒUD NOIR",
       "date": "2026-12-03T08:00:00.000Z",
       "endsAt": "2026-12-03T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8547,7 +8497,7 @@
       "course": "DECOUVERTE CROCHET NIVEAU 2 – COQUELICOT",
       "date": "2026-12-03T08:00:00.000Z",
       "endsAt": "2026-12-03T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8565,7 +8515,7 @@
       "course": "DÉCOUVERTE PASSEMENTERIE : PORTE CARTE",
       "date": "2026-12-03T08:00:00.000Z",
       "endsAt": "2026-12-03T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8583,7 +8533,7 @@
       "course": "Découverte Aiguille - Coeur baroque",
       "date": "2026-12-03T08:00:00.000Z",
       "endsAt": "2026-12-03T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8601,7 +8551,7 @@
       "course": "POINTS TRADITIONNELS",
       "date": "2026-12-03T13:00:00.000Z",
       "endsAt": "2026-12-03T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8619,7 +8569,7 @@
       "course": "NIVEAU 1 : MICHONET",
       "date": "2026-12-03T13:00:00.000Z",
       "endsAt": "2026-12-03T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8691,7 +8641,7 @@
       "course": "Découverte Aiguille - Coeur baroque",
       "date": "2026-12-07T08:00:00.000Z",
       "endsAt": "2026-12-07T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8709,7 +8659,7 @@
       "course": "POINTS TRADITIONNELS",
       "date": "2026-12-07T08:00:00.000Z",
       "endsAt": "2026-12-07T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8727,7 +8677,7 @@
       "course": "NIVEAU 1 : MICHONET",
       "date": "2026-12-07T08:00:00.000Z",
       "endsAt": "2026-12-07T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8745,7 +8695,7 @@
       "course": "NIVEAU 1 : VASQUE FLEURIE, PANIER DE FRUITS",
       "date": "2026-12-07T08:00:00.000Z",
       "endsAt": "2026-12-07T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8835,7 +8785,7 @@
       "course": "NIVEAU 6 : ANNEES 60",
       "date": "2026-12-09T08:00:00.000Z",
       "endsAt": "2026-12-09T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8907,7 +8857,7 @@
       "course": "Vasque fleurie",
       "date": "2026-12-09T13:00:00.000Z",
       "endsAt": "2026-12-09T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8925,7 +8875,7 @@
       "course": "HAUTE COUTURE",
       "date": "2026-12-09T13:00:00.000Z",
       "endsAt": "2026-12-09T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8943,7 +8893,7 @@
       "course": "BRODERIE AU RUBAN : NIVEAU 1",
       "date": "2026-12-09T13:00:00.000Z",
       "endsAt": "2026-12-09T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8961,7 +8911,7 @@
       "course": "BRODERIE AU RUBAN : NIVEAU 2",
       "date": "2026-12-09T13:00:00.000Z",
       "endsAt": "2026-12-09T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -8997,7 +8947,7 @@
       "course": "FORFAIT DE 2 SPECIALISATIONS",
       "date": "2026-12-10T08:00:00.000Z",
       "endsAt": "2026-12-10T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9015,7 +8965,7 @@
       "course": "Canetille : Broderie d'or",
       "date": "2026-12-10T08:00:00.000Z",
       "endsAt": "2026-12-10T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9033,7 +8983,7 @@
       "course": "DECOUVERTE AIGUILLE : BRIN DE MUGUET",
       "date": "2026-12-10T08:00:00.000Z",
       "endsAt": "2026-12-10T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9051,7 +9001,7 @@
       "course": "Vasque fleurie",
       "date": "2026-12-10T13:00:00.000Z",
       "endsAt": "2026-12-10T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9069,7 +9019,7 @@
       "course": "DECOUVERTE AIGUILLE : CŒUR BAROQUE",
       "date": "2026-12-10T13:00:00.000Z",
       "endsAt": "2026-12-10T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9087,7 +9037,7 @@
       "course": "DECOUVERTE AIGUILLE : FLEUR NOIRE",
       "date": "2026-12-10T13:00:00.000Z",
       "endsAt": "2026-12-10T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9105,7 +9055,7 @@
       "course": "DECOUVERTE AIGUILLE : IRIS",
       "date": "2026-12-10T13:00:00.000Z",
       "endsAt": "2026-12-10T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9123,7 +9073,7 @@
       "course": "NIVEAU 8 : ANNEES 2000",
       "date": "2026-12-11T08:00:00.000Z",
       "endsAt": "2026-12-11T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9141,7 +9091,7 @@
       "course": "Broderie de perles",
       "date": "2026-12-11T08:00:00.000Z",
       "endsAt": "2026-12-11T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9213,7 +9163,7 @@
       "course": "BRODERIE AU RUBAN : NIVEAU 2",
       "date": "2026-12-11T13:00:00.000Z",
       "endsAt": "2026-12-11T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9231,7 +9181,7 @@
       "course": "DECOUVERTE CANETILLE : BRODERIE D’OR",
       "date": "2026-12-11T13:00:00.000Z",
       "endsAt": "2026-12-11T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9249,7 +9199,7 @@
       "course": "DECOUVERTE CROCHET NIVEAU 1 : NŒUD BLANC",
       "date": "2026-12-11T13:00:00.000Z",
       "endsAt": "2026-12-11T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9267,7 +9217,7 @@
       "course": "HAUTE COUTURE",
       "date": "2026-12-14T13:00:00.000Z",
       "endsAt": "2026-12-14T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9411,7 +9361,7 @@
       "course": "DECOUVERTE CANETILLE : BRODERIE D’OR",
       "date": "2026-12-15T08:00:00.000Z",
       "endsAt": "2026-12-15T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9429,7 +9379,7 @@
       "course": "DECOUVERTE CROCHET NIVEAU 1 : NŒUD BLANC",
       "date": "2026-12-15T08:00:00.000Z",
       "endsAt": "2026-12-15T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9447,7 +9397,7 @@
       "course": "DECOUVERTE CROCHET NIVEAU 1 : NŒUD FUCHSIA",
       "date": "2026-12-16T08:00:00.000Z",
       "endsAt": "2026-12-16T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9465,7 +9415,7 @@
       "course": "DECOUVERTE CROCHET NIVEAU 1 : NŒUD NOIR",
       "date": "2026-12-16T08:00:00.000Z",
       "endsAt": "2026-12-16T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9483,7 +9433,7 @@
       "course": "DECOUVERTE CROCHET NIVEAU 2 – COQUELICOT",
       "date": "2026-12-16T08:00:00.000Z",
       "endsAt": "2026-12-16T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9609,7 +9559,7 @@
       "course": "DECOUVERTE AIGUILLE : IRIS",
       "date": "2026-12-17T08:00:00.000Z",
       "endsAt": "2026-12-17T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9627,7 +9577,7 @@
       "course": "DECOUVERTE CANETILLE : BRODERIE D’OR",
       "date": "2026-12-17T08:00:00.000Z",
       "endsAt": "2026-12-17T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9645,7 +9595,7 @@
       "course": "DECOUVERTE CROCHET NIVEAU 1 : NŒUD BLANC",
       "date": "2026-12-17T08:00:00.000Z",
       "endsAt": "2026-12-17T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9663,7 +9613,7 @@
       "course": "DECOUVERTE CROCHET NIVEAU 1 : NŒUD FUCHSIA",
       "date": "2026-12-18T08:00:00.000Z",
       "endsAt": "2026-12-18T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9681,7 +9631,7 @@
       "course": "DECOUVERTE CROCHET NIVEAU 1 : NŒUD NOIR",
       "date": "2026-12-18T08:00:00.000Z",
       "endsAt": "2026-12-18T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9699,7 +9649,7 @@
       "course": "DECOUVERTE CROCHET NIVEAU 2 – COQUELICOT",
       "date": "2026-12-18T08:00:00.000Z",
       "endsAt": "2026-12-18T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9717,7 +9667,7 @@
       "course": "DÉCOUVERTE PASSEMENTERIE : PORTE CARTE",
       "date": "2026-12-18T13:00:00.000Z",
       "endsAt": "2026-12-18T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9735,7 +9685,7 @@
       "course": "Découverte Aiguille - Coeur baroque",
       "date": "2026-12-18T13:00:00.000Z",
       "endsAt": "2026-12-18T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9807,7 +9757,7 @@
       "course": "DECOUVERTE CROCHET NIVEAU 1 : NŒUD FUCHSIA",
       "date": "2026-12-21T08:00:00.000Z",
       "endsAt": "2026-12-21T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9825,7 +9775,7 @@
       "course": "DECOUVERTE CROCHET NIVEAU 1 : NŒUD NOIR",
       "date": "2026-12-21T08:00:00.000Z",
       "endsAt": "2026-12-21T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9843,7 +9793,7 @@
       "course": "DECOUVERTE CROCHET NIVEAU 2 – COQUELICOT",
       "date": "2026-12-21T08:00:00.000Z",
       "endsAt": "2026-12-21T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9861,7 +9811,7 @@
       "course": "DÉCOUVERTE PASSEMENTERIE : PORTE CARTE",
       "date": "2026-12-21T08:00:00.000Z",
       "endsAt": "2026-12-21T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9879,7 +9829,7 @@
       "course": "Découverte Aiguille - Coeur baroque",
       "date": "2026-12-21T13:00:00.000Z",
       "endsAt": "2026-12-21T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9897,7 +9847,7 @@
       "course": "NIVEAU 1 : VASQUE FLEURIE, PANIER DE FRUITS",
       "date": "2026-12-21T13:00:00.000Z",
       "endsAt": "2026-12-21T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -9987,7 +9937,7 @@
       "course": "NIVEAU 4 : ANNEES 40",
       "date": "2026-12-22T13:00:00.000Z",
       "endsAt": "2026-12-22T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -10005,7 +9955,7 @@
       "course": "NIVEAU 5 : ANNEES 50",
       "date": "2026-12-22T13:00:00.000Z",
       "endsAt": "2026-12-22T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -10023,7 +9973,7 @@
       "course": "NIVEAU 6 : ANNEES 60",
       "date": "2026-12-23T08:00:00.000Z",
       "endsAt": "2026-12-23T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -10041,7 +9991,7 @@
       "course": "NIVEAU 7 : ANNEES 80",
       "date": "2026-12-23T08:00:00.000Z",
       "endsAt": "2026-12-23T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -10059,7 +10009,7 @@
       "course": "NIVEAU 8 : ANNEES 2000",
       "date": "2026-12-23T08:00:00.000Z",
       "endsAt": "2026-12-23T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -10185,7 +10135,7 @@
       "course": "NIVEAU 2 : ANNEES 20",
       "date": "2026-12-24T13:00:00.000Z",
       "endsAt": "2026-12-24T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -10203,7 +10153,7 @@
       "course": "NIVEAU 3 : ANNEES 30",
       "date": "2026-12-24T13:00:00.000Z",
       "endsAt": "2026-12-24T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -10221,7 +10171,7 @@
       "course": "NIVEAU 4 : ANNEES 40",
       "date": "2026-12-24T13:00:00.000Z",
       "endsAt": "2026-12-24T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -10311,7 +10261,7 @@
       "course": "NIVEAU 4 : ANNEES 40",
       "date": "2026-12-28T13:00:00.000Z",
       "endsAt": "2026-12-28T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -10329,7 +10279,7 @@
       "course": "NIVEAU 5 : ANNEES 50",
       "date": "2026-12-28T13:00:00.000Z",
       "endsAt": "2026-12-28T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -10401,7 +10351,7 @@
       "course": "Vasque fleurie",
       "date": "2026-12-29T13:00:00.000Z",
       "endsAt": "2026-12-29T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -10419,7 +10369,7 @@
       "course": "FORFAIT DE 2 SPECIALISATIONS",
       "date": "2026-12-29T13:00:00.000Z",
       "endsAt": "2026-12-29T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -10437,7 +10387,7 @@
       "course": "HAUTE COUTURE",
       "date": "2026-12-29T13:00:00.000Z",
       "endsAt": "2026-12-29T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -10455,7 +10405,7 @@
       "course": "BRODERIE AU RUBAN : NIVEAU 1",
       "date": "2026-12-29T13:00:00.000Z",
       "endsAt": "2026-12-29T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -10491,7 +10441,7 @@
       "course": "Broderie de perles",
       "date": "2026-12-30T08:00:00.000Z",
       "endsAt": "2026-12-30T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -10509,7 +10459,7 @@
       "course": "Canetille : Broderie d'or",
       "date": "2026-12-30T08:00:00.000Z",
       "endsAt": "2026-12-30T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -10527,7 +10477,7 @@
       "course": "DECOUVERTE AIGUILLE : BRIN DE MUGUET",
       "date": "2026-12-30T08:00:00.000Z",
       "endsAt": "2026-12-30T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -10617,7 +10567,7 @@
       "course": "DECOUVERTE CANETILLE : BRODERIE D’OR",
       "date": "2026-12-31T08:00:00.000Z",
       "endsAt": "2026-12-31T11:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -10635,7 +10585,7 @@
       "course": "NIVEAU 5 : ANNEES 50",
       "date": "2026-11-02T13:00:00.000Z",
       "endsAt": "2026-11-02T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -10653,7 +10603,7 @@
       "course": "NIVEAU 6 : ANNEES 60",
       "date": "2026-11-02T13:00:00.000Z",
       "endsAt": "2026-11-02T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -10671,7 +10621,7 @@
       "course": "NIVEAU 7 : ANNEES 80",
       "date": "2026-11-02T13:00:00.000Z",
       "endsAt": "2026-11-02T16:00:00.000Z",
-      "teacher": "Camille Loremip",
+      "teacher": "Profil Démo 2",
       "cancellationHours": 48
     },
     {
@@ -10767,5 +10717,5 @@
   ],
   "blockouts": [],
   "webhookEvents": [],
-  "snapshotId": "35ae38ab0ed48848"
+  "snapshotId": "d64bd3372f26147b"
 }

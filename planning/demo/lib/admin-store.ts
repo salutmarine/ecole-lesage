@@ -1,5 +1,7 @@
 import { agendaPeriod } from '../../lib/agenda-period'
 import { slotOccurrences, type SlotRecurrence } from '../../lib/slot-recurrence'
+import { createStudentNote } from '../../lib/student-notes'
+import { isAttestedSession } from '../../lib/student-attendance'
 import { sourceCatalogue, remaining, validateSlot, mutateBooking, type State, type Person, type Course } from './store'
 const studentId = 'student-demo'
 export function hydrate(state: State) {
@@ -58,7 +60,7 @@ function studentFor(state: State, entitlementId: string) {
     const userId = state.entitlements.find((e) => e.id === entitlementId)?.userId ?? studentId
     return hydrate(state).people.find((p) => p.id === userId)
 }
-export function calendarSlots(state: State) {
+export function calendarSlots(state: State, studentView = false) {
     hydrate(state)
     const now = new Date()
     const entitlements = state.entitlements.map((entitlement) => ({
@@ -74,7 +76,8 @@ export function calendarSlots(state: State) {
                 ).length,
         ),
     }))
-    return state.slots.map((slot) => ({
+    const slots = studentView ? state.slots.filter((slot) => !slot.hiddenFromStudents) : state.slots
+    return slots.map((slot) => ({
         ...slot,
         course: 'Séance',
         blocked:
@@ -277,14 +280,19 @@ export function teacherSessions(state: State, date: string, next = false) {
     let slots = state.slots.filter((slot) => new Date(slot.startsAt) >= from && new Date(slot.startsAt) < to)
     const hasStudents = (slot: State['slots'][number]) =>
         state.bookings.some((booking) => booking.slotId === slot.id && booking.status === 'BOOKED')
-    if (next && !slots.some((slot) => !slot.blocked && new Date(slot.endsAt) > new Date() && hasStudents(slot))) {
+    if (
+        next &&
+        !slots.some(
+            (slot) => slot.hiddenFromStudents || (!slot.blocked && new Date(slot.endsAt) > new Date() && hasStudents(slot)),
+        )
+    ) {
         const upcoming = state.slots
             .filter(
                 (slot) =>
                     new Date(slot.startsAt) >= to &&
                     new Date(slot.endsAt) > new Date() &&
                     !slot.blocked &&
-                    hasStudents(slot),
+                    (slot.hiddenFromStudents || hasStudents(slot)),
             )
             .sort((a, b) => a.startsAt.localeCompare(b.startsAt))
             .slice(0, 1)
@@ -294,6 +302,8 @@ export function teacherSessions(state: State, date: string, next = false) {
         .sort((a, b) => a.startsAt.localeCompare(b.startsAt))
         .map((slot) => ({
             id: slot.id,
+            title: slot.title,
+            hiddenFromStudents: slot.hiddenFromStudents,
             startsAt: slot.startsAt,
             endsAt: slot.endsAt,
             capacity: slot.capacity,
@@ -355,6 +365,8 @@ export function assignDemoStudents(
     return { count: bookings.length }
 }
 type Payload = Partial<Course & Person> & {
+    title?: string | null
+    hiddenFromStudents?: boolean
     recurrence?: SlotRecurrence
     id?: string
     bookingId?: string
@@ -380,6 +392,28 @@ export async function adminRequest(state: State, url: URL, init?: RequestInit): 
     const path = url.pathname
     if (path === '/api/teacher/sessions')
         return teacherSessions(state, url.searchParams.get('date') ?? '', url.searchParams.get('next') === '1')
+    if (path === '/api/teacher/student-notes') {
+        const teacher = teacherProps(state).user
+        if (teacher.id === 'no-teacher') return Response.json({ error: 'Non autorisé.' }, { status: 401 })
+        const note = method === 'POST' ? createStudentNote.safeParse(body) : null
+        if (note && !note.success) return Response.json({ error: 'Note invalide.' }, { status: 400 })
+        const bookingId = note?.data?.bookingId ?? url.searchParams.get('bookingId')
+        const booking = state.bookings.find((b) => b.id === bookingId && ['BOOKED', 'COMPLETED'].includes(b.status))
+        const student = booking && studentFor(state, booking.entitlementId)
+        if (student?.role !== 'STUDENT') return Response.json({ error: 'Inscription introuvable.' }, { status: 404 })
+        if (!note)
+            return (state.studentNotes ?? [])
+                .filter((entry) => entry.studentId === student.id)
+                .map(({ id, authorName, text, createdAt }) => ({ id, authorName, text, createdAt }))
+        const entry = {
+            id: crypto.randomUUID(),
+            authorName: `${teacher.firstName} ${teacher.lastName}`,
+            text: note.data.text,
+            createdAt: new Date().toISOString(),
+        }
+        ;(state.studentNotes ??= []).unshift({ ...entry, studentId: student.id })
+        return entry
+    }
     if (path === '/api/teacher/assignments')
         return assignDemoStudents(
             state,
@@ -494,6 +528,12 @@ export async function adminRequest(state: State, url: URL, init?: RequestInit): 
             state.slots = state.slots.filter((s) => s.id !== body.id)
             return { ok: true }
         }
+        const title = body.title === undefined ? previous?.title ?? null : body.title?.trim() || null
+        const hiddenFromStudents = body.hiddenFromStudents ?? previous?.hiddenFromStudents ?? false
+        if (title && title.length > 100) throw Error('Le nom du créneau est trop long.')
+        if (hiddenFromStudents && body.entitlementId) throw Error('Ce créneau interne est réservé à l’équipe.')
+        if (hiddenFromStudents && state.bookings.some((b) => b.slotId === previous?.id && b.status !== 'CANCELLED'))
+            throw Error('Un créneau avec des élèves inscrits ne peut pas être masqué.')
         const course = data.courses.find((c) => c.id === body.courseId)
         const teacherIds = [...new Set(body.teacherIds ?? (body.teacherId ? [body.teacherId] : []))]
         if (teacherIds.some((id) => !data.people.some((person) => person.id === id && person.role === 'TEACHER')))
@@ -532,6 +572,8 @@ export async function adminRequest(state: State, url: URL, init?: RequestInit): 
         }
         const slot = {
             id: previous?.id ?? crypto.randomUUID(),
+            title,
+            hiddenFromStudents,
             courseId: course?.id ?? null,
             course: course?.name ?? 'Séance',
             level: course?.level,
@@ -654,6 +696,23 @@ export async function adminRequest(state: State, url: URL, init?: RequestInit): 
         } else data.people.push(person)
         return person
     }
+    if (path === '/api/admin/students/attendance') {
+        const student = data.people.find((person) => person.id === url.searchParams.get('studentId') && person.role === 'STUDENT')
+        if (!student) return Response.json({ error: 'Étudiant introuvable.' }, { status: 404 })
+        const { createAttendancePdf } = await import('@/lib/agenda-pdf')
+        const sessions = state.bookings
+            .filter((booking) => isAttestedSession(booking) && studentFor(state, booking.entitlementId)?.id === student.id)
+            .map((booking) => ({
+                course: booking.course,
+                startsAt: new Date(booking.date),
+                endsAt: new Date(booking.endsAt),
+            }))
+            .sort((a, b) => +a.startsAt - +b.startsAt)
+        const bytes = await createAttendancePdf(student, sessions)
+        return new Response(new Blob([Uint8Array.from(bytes)], { type: 'application/pdf' }), {
+            headers: { 'Content-Disposition': 'attachment; filename="feuille-emargement.pdf"' },
+        })
+    }
     if (path === '/api/admin/agenda/export') {
         const { agendaPeriod } = await import('@/lib/agenda-period')
         const { createAgendaPdf } = await import('@/lib/agenda-pdf')
@@ -663,6 +722,7 @@ export async function adminRequest(state: State, url: URL, init?: RequestInit): 
             .filter((s) => new Date(s.startsAt) < period.to && new Date(s.endsAt) > period.from)
             .map((s) => ({
                 ...s,
+                course: s.title || s.course,
                 level: s.level ?? null,
                 startsAt: new Date(s.startsAt),
                 endsAt: new Date(s.endsAt),

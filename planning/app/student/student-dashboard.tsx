@@ -415,7 +415,7 @@ export default function StudentDashboard({
                 <SidePanel titleId="reserve-panel-title" busy={busy} onClose={() => setSelected(null)}>
                     {message && <Toast key={errorRevision} message={message} variant="error" />}
                     <span className="section_kicker">Réserver une séance</span>
-                    <h2 id="reserve-panel-title">Séance</h2>
+                    <h2 id="reserve-panel-title">{selected.title || 'Séance'}</h2>
 
                     <p>
                         {new Date(selected.startsAt).toLocaleDateString('fr-FR', {

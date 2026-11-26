@@ -239,7 +239,7 @@ await writeFile(
   path.join(output, "showcase/assets/planning-availability.json"),
   JSON.stringify({
     storageKey: `lesage-pages-demo-v6-${planningSnapshot.snapshotId}`,
-    slots: planningSnapshot.slots.map(
+    slots: planningSnapshot.slots.filter((slot) => !slot.hiddenFromStudents).map(
       ({ id, startsAt, endsAt, capacity, reserved, blocked }) => ({
         id,
         startsAt,

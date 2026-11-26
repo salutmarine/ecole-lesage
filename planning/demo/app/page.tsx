@@ -64,7 +64,9 @@ export default function Demo() {
                     ) : view === 'student' ? (
                         <StudentDashboard
                             key={`student-${revision}`}
-                            initialSlot={state.slots.find((slot) => slot.id === purchaseTarget.slotId)}
+                            initialSlot={state.slots.find(
+                                (slot) => !slot.hiddenFromStudents && slot.id === purchaseTarget.slotId,
+                            )}
                             initialEntitlementId={purchaseTarget.entitlementId}
                             entitlements={remaining(state)
                                 .filter((e) => (e.userId ?? studentId) === studentId)
@@ -76,7 +78,8 @@ export default function Demo() {
                                 .filter(
                                     (b) =>
                                         (state.entitlements.find((e) => e.id === b.entitlementId)?.userId ??
-                                            studentId) === studentId,
+                                            studentId) === studentId &&
+                                        !state.slots.some((slot) => slot.id === b.slotId && slot.hiddenFromStudents),
                                 )
                                 .map((booking) => ({ ...booking, teacher: displayTeacher(state, booking.teacher) }))}
                         />

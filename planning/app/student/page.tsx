@@ -11,7 +11,7 @@ export default async function Page() {
             include: { course: true, bookings: true },
         }),
         db.booking.findMany({
-            where: { userId: user.id },
+            where: { userId: user.id, slot: { hiddenFromStudents: false } },
             include: {
                 slot: { include: { course: true, teacher: { select: { firstName: true, lastName: true } } } },
                 course: true,

@@ -97,6 +97,7 @@ test("le calendrier public exclut les séances passées, complètes, bloquées e
       slot,
       { ...slot, id: "plein", reserved: 12 },
       { ...slot, id: "bloque", blocked: true },
+      { ...slot, id: "interne", hiddenFromStudents: true },
       { ...slot, id: "proche", startsAt: "2026-11-17T08:00:00Z" },
     ],
     blockouts: [],

@@ -5,6 +5,7 @@ import SidePanel from '@/components/side-panel'
 import Toast, { ToastMessage } from '@/components/toast'
 import BookingActions, { type MovedBooking } from '@/components/booking-actions'
 import StudentCredits from './student-credits'
+import StudentAttendance from './student-attendance'
 import StudentCourseActions from './student-course-actions'
 import { courseLevels, type CourseLevel } from '@/lib/course-levels'
 import { useRouter } from 'next/navigation'
@@ -172,6 +173,8 @@ export default function AdminDashboard({
     const [start, setStart] = useState(''),
         [capacity, setCapacity] = useState(12)
     const [durationMinutes, setDurationMinutes] = useState(180)
+    const [slotTitle, setSlotTitle] = useState('')
+    const [hiddenFromStudents, setHiddenFromStudents] = useState(false)
     const [teacherIds, setTeacherIds] = useState<string[]>([])
     const [repeatUnit, setRepeatUnit] = useState('')
     const [repeatInterval, setRepeatInterval] = useState(1)
@@ -186,6 +189,8 @@ export default function AdminDashboard({
         setDurationMinutes(180)
         setTeacherIds([])
         setCapacity(12)
+        setSlotTitle('')
+        setHiddenFromStudents(false)
         setSlotError('')
         setMessage('')
         setCreatingSlot(true)
@@ -208,6 +213,7 @@ export default function AdminDashboard({
     const canAdd =
         selected &&
         !selected.blocked &&
+        !selected.hiddenFromStudents &&
         selected.reserved < selected.capacity &&
         new Date(selected.startsAt) > new Date()
     const normalizeSearch = (value: string) =>
@@ -282,7 +288,9 @@ export default function AdminDashboard({
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     id: editingSlot?.id,
-                    courseId: null,
+                    courseId: editingSlot?.courseId ?? null,
+                    title: slotTitle,
+                    hiddenFromStudents,
                     startsAt: d.toISOString(),
                     endsAt: new Date(d.getTime() + durationMinutes * 60000).toISOString(),
                     teacherIds,
@@ -490,6 +498,23 @@ export default function AdminDashboard({
     }
     const slotForm = (
         <form onSubmit={create}>
+            <label htmlFor="slot-title">Nom du créneau (facultatif)</label>
+            <input
+                id="slot-title"
+                type="text"
+                maxLength={100}
+                value={slotTitle}
+                onChange={(event) => setSlotTitle(event.target.value)}
+            />
+            <label className="attendance_checkbox slot_recurrence_toggle">
+                <input
+                    type="checkbox"
+                    checked={hiddenFromStudents}
+                    onChange={(event) => setHiddenFromStudents(event.target.checked)}
+                />
+                Masquer aux élèves
+            </label>
+            {hiddenFromStudents && <p className="muted">Visible par les professeurs et les administrateurs.</p>}
             <label htmlFor="slot-start">Date et heure de début</label>
             <DatePicker id="slot-start" withTime value={start} onChange={setStart} required />
             {!editingSlot && (
@@ -635,6 +660,8 @@ export default function AdminDashboard({
                                             if (item.id === 'slots') {
                                                 setEditingSlot(null)
                                                 setStart('')
+                                                setSlotTitle('')
+                                                setHiddenFromStudents(false)
                                             }
                                             setMessage('')
                                         }}
@@ -682,6 +709,7 @@ export default function AdminDashboard({
                             <div className="card">
                                 <h2>Gestion des créneaux</h2>
                                 {slotForm}
+                                {slotError && <p className="error" role="alert">{slotError}</p>}
                             </div>
                         </div>
                     )}
@@ -1068,6 +1096,13 @@ export default function AdminDashboard({
                         {toast && <ToastMessage key={toast.id} message={toast.message} />}
                     </div>
                     {!editingStudent && (
+                        <StudentAttendance
+                            key={student.id}
+                            studentId={student.id}
+                            bookings={student.entitlements.flatMap((entitlement) => entitlement.bookings)}
+                        />
+                    )}
+                    {!editingStudent && (
                         <div className="profile_assignments">
                             <h3>Ses cours et séances</h3>
                             <div className="profile_next_session">
@@ -1425,7 +1460,7 @@ export default function AdminDashboard({
                     }}
                 >
                     <span className="section_kicker">Modifier une séance</span>
-                    <h2 id="admin-edit-slot-title">{editingSlot.course.toLocaleUpperCase('fr-FR')}</h2>
+                    <h2 id="admin-edit-slot-title">{editingSlot.title || editingSlot.course}</h2>
                     {slotForm}
                     {slotError && (
                         <p className="error" role="alert">
@@ -1440,7 +1475,8 @@ export default function AdminDashboard({
                         {toast && <ToastMessage key={toast.id} message={toast.message} />}
                     </div>
                     <span className="section_kicker">Détail du créneau</span>
-                    <h2 id="admin-slot-title">Séance</h2>
+                    <h2 id="admin-slot-title">{selected.title || 'Séance'}</h2>
+                    {selected.hiddenFromStudents && <p className="muted">Créneau masqué aux élèves</p>}
 
                     <p>{dateLabel(selected.startsAt)}</p>
                     <p className="muted">
@@ -1639,6 +1675,8 @@ export default function AdminDashboard({
                                 setStart(local.toISOString().slice(0, 16))
                                 setDurationMinutes((new Date(selected.endsAt).getTime() - date.getTime()) / 60000)
                                 setCapacity(selected.capacity)
+                                setSlotTitle(selected.title ?? '')
+                                setHiddenFromStudents(!!selected.hiddenFromStudents)
                                 setTeacherIds(
                                     selected.teachers?.map((teacher) => teacher.id) ??
                                         (selected.teacherId ? [selected.teacherId] : []),

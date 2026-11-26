@@ -383,9 +383,13 @@ label {
         border-right: 1px solid var(--line);
         border-bottom: 1px solid var(--line);
         min-width: 0;
-        &:nth-child(5n) {
-            border-right: 0;
-        }
+    }
+    &_grid:not(.month_grid_full_week) > &_cell:nth-child(5n),
+    &_grid_full_week > &_cell:nth-child(7n) {
+        border-right: 0;
+    }
+    &_grid_full_week {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
     }
     &_empty {
         background: var(--paper);
@@ -1230,7 +1234,7 @@ label {
     margin: 0 0 20px;
     display: grid;
     gap: 8px;
-    li {
+    > li {
         display: flex;
         flex-direction: column;
         gap: 4px;
@@ -1254,15 +1258,50 @@ label {
     margin-bottom: 20px;
 }
 
-.teacher_session_student {
+.teacher_session_student_details {
     position: relative;
-    &.teacher_session_student_other {
+    display: grid;
+    gap: 4px;
+
+    .teacher_session_student_other & {
         filter: grayscale(1);
         opacity: 0.5;
     }
     &:hover .teacher_session_claim,
     &:focus-within .teacher_session_claim {
         opacity: 1;
+    }
+}
+.teacher_student_notes {
+    flex: 0 0 100%;
+    min-width: 0;
+
+    form {
+        margin-top: 12px;
+    }
+    textarea {
+        display: block;
+        width: 100%;
+        margin: 6px 0 10px;
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        resize: vertical;
+        font: inherit;
+    }
+}
+.teacher_student_note_list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+    li {
+        padding: 8px 0;
+        border-top: 1px solid var(--line);
+        overflow-wrap: anywhere;
+    }
+    p {
+        margin: 4px 0 0;
+        white-space: pre-wrap;
     }
 }
 .teacher_session_claim {

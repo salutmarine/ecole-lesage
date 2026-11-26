@@ -12,7 +12,8 @@ await writeFile(
     path.join(target, 'lib/store.ts'),
     (await readFile(path.join(target, 'lib/store.ts'), 'utf8'))
         .replace('../../data/lesage/catalogue.json', '@/data/catalogue.json')
-        .replace('../../data/lesage/local-demo.json', '@/data/local-demo.json'),
+        .replace('../../data/lesage/local-demo.json', '@/data/local-demo.json')
+        .replace('../../lib/student-notes', './student-notes'),
 )
 await rm(path.join(target, 'lib/store.test.ts'), { force: true })
 await symlink(path.join(root, 'node_modules'), path.join(target, 'node_modules'))
@@ -29,13 +30,15 @@ for (const name of ['month-calendar', 'date-picker', 'booking-actions', 'side-pa
 let dashboard = await readFile(path.join(root, 'app/student/student-dashboard.tsx'), 'utf8')
 dashboard = dashboard.replace("'use client'", "'use client'\nimport { demoFetch as fetch } from '@/lib/store'")
 await writeFile(path.join(target, 'components/student-dashboard.tsx'), dashboard)
-for (const name of ['course-levels', 'student-availability', 'teacher-sessions'])
+for (const name of ['course-levels', 'student-availability', 'teacher-sessions', 'student-notes'])
     await cp(path.join(root, `lib/${name}.ts`), path.join(target, `lib/${name}.ts`))
 await writeFile(
     path.join(target, 'lib/admin-store.ts'),
     (await readFile(path.join(target, 'lib/admin-store.ts'), 'utf8'))
         .replace('../../lib/agenda-period', './agenda-period')
-        .replace('../../lib/slot-recurrence', './slot-recurrence'),
+        .replace('../../lib/slot-recurrence', './slot-recurrence')
+        .replace('../../lib/student-attendance', './student-attendance')
+        .replace('../../lib/student-notes', './student-notes'),
 )
 const basePath = process.env.PAGES_BASE_PATH ?? '/ecole-lesage'
 await mkdir(path.join(target, 'public/fonts'), { recursive: true })
@@ -52,6 +55,7 @@ for (const name of [
     'student-course-actions',
     'student-booking',
     'agenda-export',
+    'student-attendance',
 ]) {
     let source = await readFile(path.join(root, `app/admin/${name}.tsx`), 'utf8')
     source = source
@@ -65,7 +69,7 @@ await writeFile(
     path.join(target, 'components/attendance-control.tsx'),
     attendance.replace("'use client'", "'use client'\nimport { demoFetch as fetch } from '@/lib/store'"),
 )
-for (const name of ['teacher-dashboard', 'teacher-day-organizer']) {
+for (const name of ['teacher-dashboard', 'teacher-day-organizer', 'student-notes']) {
     await writeFile(
         path.join(target, `components/${name}.tsx`),
         (await readFile(path.join(root, `app/teacher/${name}.tsx`), 'utf8')).replace(
@@ -99,8 +103,12 @@ await writeFile(path.join(target, 'components/site-header.tsx'),
     (await readFile(path.join(root, 'components/site-header.tsx'), 'utf8'))
         .replace("../../showcase/assets/platform/planning-header.css", "./planning-header.css"))
 await cp(path.join(root, '../showcase/assets/platform/planning-header.css'), path.join(target, 'components/planning-header.css'))
-for (const name of ['admin-navigation', 'student-summary', 'agenda-period', 'slot-recurrence'])
+for (const name of ['admin-navigation', 'student-summary', 'student-attendance', 'agenda-period', 'slot-recurrence'])
     await cp(path.join(root, `lib/${name}.ts`), path.join(target, `lib/${name}.ts`))
+await writeFile(
+    path.join(target, 'lib/download-pdf.ts'),
+    "import { demoFetch as fetch } from '@/lib/store'\n" + await readFile(path.join(root, 'lib/download-pdf.ts'), 'utf8'),
+)
 await cp(path.join(root, 'demo/lib/showcase-purchases.ts'), path.join(target, 'lib/showcase-purchases.ts'))
 let pdf = await readFile(path.join(root, 'lib/agenda-pdf.ts'), 'utf8')
 pdf = pdf

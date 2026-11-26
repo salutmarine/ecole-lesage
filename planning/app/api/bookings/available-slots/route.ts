@@ -20,6 +20,7 @@ export async function GET(req: NextRequest) {
                     where: {
                         ...(actor.role === 'ADMIN' ? {} : { id: { not: booking.slotId } }),
                         blocked: false,
+                        hiddenFromStudents: false,
                         startsAt: { gt: new Date() },
                     },
                     include: { teacher: true },

@@ -13,6 +13,8 @@ export async function GET(req: NextRequest) {
             orderBy: { startsAt: 'asc' },
             select: {
                 id: true,
+                title: true,
+                hiddenFromStudents: true,
                 startsAt: true,
                 endsAt: true,
                 capacity: true,
@@ -45,9 +47,10 @@ export async function GET(req: NextRequest) {
         if (
             !slots.some(
                 (slot) =>
-                    !slot.blocked &&
-                    slot.endsAt > new Date() &&
-                    slot.bookings.some((booking) => booking.status === 'BOOKED'),
+                    slot.hiddenFromStudents ||
+                    (!slot.blocked &&
+                        slot.endsAt > new Date() &&
+                        slot.bookings.some((booking) => booking.status === 'BOOKED')),
             ) &&
             req.nextUrl.searchParams.get('next') === '1'
         ) {
@@ -57,7 +60,7 @@ export async function GET(req: NextRequest) {
                     startsAt: { gte: to },
                     endsAt: { gt: new Date() },
                     blocked: false,
-                    bookings: { some: { status: 'BOOKED' } },
+                    OR: [{ hiddenFromStudents: true }, { bookings: { some: { status: 'BOOKED' } } }],
                 },
                 take: 1,
             })
@@ -66,6 +69,8 @@ export async function GET(req: NextRequest) {
         return NextResponse.json(
             slots.map((slot) => ({
                 id: slot.id,
+                title: slot.title,
+                hiddenFromStudents: slot.hiddenFromStudents,
                 startsAt: slot.startsAt.toISOString(),
                 endsAt: slot.endsAt.toISOString(),
                 capacity: slot.capacity,

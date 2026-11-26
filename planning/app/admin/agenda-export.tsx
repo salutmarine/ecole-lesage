@@ -2,6 +2,7 @@
 import DatePicker from '@/components/date-picker'
 import { useState } from 'react'
 import { agendaPeriod, parisDate, type AgendaMode } from '@/lib/agenda-period'
+import { downloadPdf } from '@/lib/download-pdf'
 export default function AgendaExport() {
     const [mode, setMode] = useState<AgendaMode>('day')
     const [date, setDate] = useState(() => parisDate(new Date()))
@@ -23,23 +24,7 @@ export default function AgendaExport() {
         setBusy(true)
         setError('')
         try {
-            const response = await fetch(`/api/admin/agenda/export?${new URLSearchParams({ mode, date })}`, {
-                cache: 'no-store',
-            })
-            if (!response.ok) {
-                const data = await response.json()
-                throw Error(data.error || 'Export impossible.')
-            }
-            const blob = await response.blob()
-            const url = URL.createObjectURL(blob)
-            const link = document.createElement('a')
-            link.href = url
-            link.download =
-                response.headers.get('content-disposition')?.match(/filename="([^"]+)"/)?.[1] ?? `agenda-${date}.pdf`
-            document.body.appendChild(link)
-            link.click()
-            link.remove()
-            window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+            await downloadPdf(`/api/admin/agenda/export?${new URLSearchParams({ mode, date })}`, `agenda-${date}.pdf`)
         } catch (error) {
             setError(error instanceof Error ? error.message : 'Export impossible.')
         } finally {

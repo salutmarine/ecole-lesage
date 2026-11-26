@@ -28,6 +28,7 @@ export async function GET(req: NextRequest) {
                 const candidates = await tx.slot.findMany({
                     where: {
                         blocked: false,
+                        hiddenFromStudents: false,
                         startsAt: { gt: new Date(), gte: entitlement.purchaseDate, lt: entitlement.expiresAt },
                     },
                     include: {

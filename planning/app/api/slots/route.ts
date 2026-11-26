@@ -13,6 +13,7 @@ export async function GET(req: NextRequest) {
     const slots = await db.slot.findMany({
         where: {
             startsAt: { gte: from, lt: to },
+            ...(user.role === 'STUDENT' && { hiddenFromStudents: false }),
         },
         include: {
             course: true,
@@ -85,6 +86,8 @@ export async function GET(req: NextRequest) {
                 id: s.id,
                 courseId: s.courseId,
                 course: 'Séance',
+                title: s.title,
+                hiddenFromStudents: s.hiddenFromStudents,
                 level: s.course?.level ?? null,
                 startsAt: s.startsAt.toISOString(),
                 endsAt: s.endsAt.toISOString(),
@@ -134,5 +137,6 @@ export async function GET(req: NextRequest) {
                     : {}),
             }
         }),
+        { headers: { 'Cache-Control': 'private, no-store' } },
     )
 }
